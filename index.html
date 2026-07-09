@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zoop - Food Delivery</title>
+    <link rel="icon" href="assets/zoop-logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="splash" id="splash" aria-label="Loading Zoop">
+      <img src="assets/zoop-logo.png" alt="Zoop" />
+    </div>
+
+    <div class="app-shell" id="appShell">
+      <header class="topbar">
+        <button class="brand-button" id="homeButton" aria-label="Go to home">
+          <img src="assets/zoop-logo.png" alt="Zoop" />
+        </button>
+
+        <button class="location-button" id="locationButton" aria-haspopup="true" aria-expanded="false">
+          <span class="icon-pin" aria-hidden="true"></span>
+          <span id="locationLabel">Thane, Maharashtra</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </button>
+
+        <label class="search-box" for="searchInput">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input
+            id="searchInput"
+            type="search"
+            autocomplete="off"
+            placeholder="Search restaurants, dishes, healthy, under 250"
+          />
+        </label>
+
+        <button class="profile-pill" id="profileButton" aria-label="Open profile">
+          <span>Mayur</span>
+          <strong>M</strong>
+        </button>
+
+        <button class="cart-pill" id="cartButton" aria-label="Open cart">
+          <span class="cart-icon" aria-hidden="true"></span>
+          <span>Cart</span>
+          <strong id="cartCount">0</strong>
+        </button>
+      </header>
+
+      <div class="location-popover" id="locationPopover" hidden>
+        <button data-location="Thane, Maharashtra">Thane, Maharashtra</button>
+        <button data-location="Powai, Mumbai">Powai, Mumbai</button>
+        <button data-location="Bandra West, Mumbai">Bandra West, Mumbai</button>
+        <button data-location="Vashi, Navi Mumbai">Vashi, Navi Mumbai</button>
+      </div>
+
+      <main>
+        <section class="view is-active" id="homeView" aria-label="Zoop home">
+          <section class="hero-section">
+            <div class="hero-copy">
+              <span class="eyebrow">Food delivery without clutter</span>
+              <h1>Good food, faster decisions.</h1>
+              <p>Discover restaurants, compare dishes, apply best offers automatically and order without clutter.</p>
+              <div class="hero-actions">
+                <button class="primary-button" id="orderNowButton">Order Now</button>
+                <button class="ghost-button" id="healthyShortcutButton">Healthy Picks</button>
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <img src="assets/hero-feast.png" alt="" />
+              <div class="hero-badge">
+                <strong>28 min</strong>
+                <span>smart average</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="service-section" aria-labelledby="serviceHeading">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">Start here</span>
+                <h2 id="serviceHeading">Choose your mood</h2>
+              </div>
+            </div>
+            <div class="service-grid" id="serviceGrid"></div>
+          </section>
+
+          <section class="discover-section" id="discoverSection" aria-labelledby="discoverHeading">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">Curated for Thane</span>
+                <h2 id="discoverHeading">Explore Zoop</h2>
+              </div>
+              <button class="text-button" id="clearFiltersButton">Clear filters</button>
+            </div>
+
+            <div class="filter-row" id="filterRow" aria-label="Filters"></div>
+            <div class="feed" id="homeFeed"></div>
+          </section>
+        </section>
+
+        <section class="view" id="checkoutView" aria-label="Checkout"></section>
+        <section class="view" id="trackingView" aria-label="Order tracking"></section>
+        <section class="view" id="profileView" aria-label="Profile"></section>
+      </main>
+    </div>
+
+    <div class="sheet-backdrop" id="cartBackdrop" hidden></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Cart" aria-hidden="true"></aside>
+
+    <div class="modal-backdrop" id="restaurantModal" hidden></div>
+
+    <div class="modal-backdrop compact-modal" id="confirmModal" hidden>
+      <section class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+        <span class="confirm-icon" aria-hidden="true"></span>
+        <h2 id="confirmTitle">Confirm your order?</h2>
+        <p>We’ll send it to the restaurant only after you confirm here.</p>
+        <div class="modal-actions">
+          <button class="ghost-button" id="cancelOrderButton">Cancel</button>
+          <button class="primary-button" id="confirmOrderButton">Place Order</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
